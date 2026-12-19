@@ -24,3 +24,8 @@ export function fmtDate(d: string | null | undefined) {
   const t = new Date(d.length <= 10 ? d + 'T00:00:00' : d);
   return isNaN(t.getTime()) ? d : t.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 }
+
+// One heading for a layer everywhere: "Layer 7 \u00b7 Day 7 \u00b7 08 Sep 2026 \u00b7 Google People Also Ask".
+export function layerHeading(l: { layer: number; dayLabel: string; scheduledDate: string | null; name: string }) {
+  return ['Layer ' + l.layer, l.dayLabel, fmtDate(l.scheduledDate), l.name].filter(Boolean).join(' \u00b7 ');
+}

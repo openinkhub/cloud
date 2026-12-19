@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { StatusChip } from '@/components/StatusChip';
 import { engine } from '@/lib/engine';
-import { fmtDate } from '@/lib/layers';
+import { fmtDate, layerHeading } from '@/lib/layers';
 import { getLayers } from '@/lib/panel-data';
 import { safeHtml } from '@/lib/safe-html';
 import { requireCustomer } from '@/lib/session';
@@ -49,8 +49,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <>
       <p className="crumb"><Link href={`/panel/layers${row ? `?month=${list.ok ? list.data.month : ''}` : ''}`}>&larr; All layers</Link></p>
-      <div className="phead"><h1 className="ptitle">L{layerNo} &middot; {row.name}</h1><StatusChip status={row.status} /></div>
-      <p className="muted-note">{row.dayLabel}{row.scheduledDate ? ` \u00b7 ${fmtDate(row.scheduledDate)}` : ''}{layerNo <= 3 ? ` \u00b7 ${PROFILE[layerNo]}` : ''}</p>
+      <div className="phead"><h1 className="ptitle">{layerHeading(row)}</h1><StatusChip status={row.status} /></div>
+      {layerNo <= 3 && <p className="muted-note">{PROFILE[layerNo]}</p>}
       <section className="card pcard">{body}</section>
     </>
   );

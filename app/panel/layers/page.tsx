@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StatusChip } from '@/components/StatusChip';
-import { GROUPS, fmtDate } from '@/lib/layers';
+import { GROUPS, fmtDate, layerHeading } from '@/lib/layers';
 import { getLayers } from '@/lib/panel-data';
 import { requireCustomer } from '@/lib/session';
 
@@ -43,8 +43,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
                 <li key={l.layer}>
                   <span className="lno">L{l.layer}</span>
                   <span className="lname">
-                    {l.built ? <Link href={`/panel/layers/${l.layer}${cur ? `?month=${cur}` : ''}`}>{l.name}</Link> : l.name}
-                    <small>{l.dayLabel}{l.scheduledDate ? ` \u00b7 ${fmtDate(l.scheduledDate)}` : ''}</small>
+                    {l.built ? <Link href={`/panel/layers/${l.layer}${cur ? `?month=${cur}` : ''}`}>{layerHeading(l)}</Link> : layerHeading(l)}
                   </span>
                   <StatusChip status={l.status} />
                 </li>
