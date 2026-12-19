@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { engine } from '@/lib/engine';
 import { SESSION_COOKIE, SESSION_MAX_AGE } from '@/lib/session';
 
-// Public sign-up: email, password and website. Each visitor is limited here (the Engine only sees this server).
+// Public sign-up: email, password, mobile and website. Each visitor is limited here (the Engine only sees this server).
 // On success the visitor is logged in straight away and lands on the service choice.
 const hits = new Map<string, number[]>();
 function limited(ip: string) {
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
   const pick = (k: string, n: number) => String(b?.[k] ?? '').slice(0, n);
   const email = pick('email', 160).trim();
   const password = pick('password', 100);
-  const r = await engine('/api/v1/portal/signup', { method: 'POST', body: { email, password, website: pick('website', 200), hp: pick('hp', 50) } });
+  const r = await engine('/api/v1/portal/signup', { method: 'POST', body: { email, password, phone: pick('phone', 30), website: pick('website', 200), hp: pick('hp', 50) } });
   if (!r.ok) {
     if (r.status === 400 || r.status === 409) return NextResponse.json({ ok: false, message: r.message, exists: r.status === 409 }, { status: r.status });
     if (r.status === 429) return NextResponse.json({ ok: false, message: 'Too many requests. Please try again later.' }, { status: 429 });
