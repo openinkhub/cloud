@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { VisibilityBoard } from './VisibilityBoard';
+import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
 
 // Split-screen shell for log in and sign up: brand panel (navy) on the left, the form on the right.
 export function AuthShell({ mode, children }: { mode: 'login' | 'signup'; children: ReactNode }) {
   const signup = mode === 'signup';
   return (
-    <main id="main" className="auth">
+    <div className="auth">
+    <main id="main" className="auth-body">
       <aside className="auth-brand">
         <Link href="/" className="auth-logo" aria-label="Openink Hub home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -27,17 +29,25 @@ export function AuthShell({ mode, children }: { mode: 'login' | 'signup'; childr
             <VisibilityBoard />
           )}
         </div>
-        <p className="auth-foot">&copy; {new Date().getFullYear()} Openink Hub</p>
       </aside>
       <section className="auth-side">
         <div className="auth-top"><Link href="/">&larr; Back to home</Link></div>
         <div className="auth-card2">{children}</div>
-        <nav className="auth-legal" aria-label="Legal">
-          <Link href="/privacy-policy">Privacy</Link>
-          <Link href="/terms-and-conditions">Terms</Link>
-          <Link href="/refund-and-cancellation">Refunds</Link>
-        </nav>
       </section>
     </main>
+    <footer className="auth-footer">
+      <div className="af-contact">
+        <strong>Openink Hub</strong>
+        <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      </div>
+      <nav className="af-links" aria-label="Legal">
+        <Link href="/privacy-policy">Privacy Policy</Link>
+        <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
+        <Link href="/refund-and-cancellation">Refund &amp; Cancellation</Link>
+      </nav>
+      <span className="af-copy">&copy; {new Date().getFullYear()} Openink Hub. All rights reserved.</span>
+    </footer>
+    </div>
   );
 }
