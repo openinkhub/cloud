@@ -1,0 +1,21 @@
+# Openink Hub
+
+> Openink Hub is an AI-powered SEO, AEO (answer engine optimization) and GEO (generative engine optimization) platform for businesses. It researches keywords and customer questions, produces and publishes content, builds backlinks, and reports progress month by month in a customer panel.
+
+Site: https://openinkhub.cloud
+Parent site: https://openinkhub.io
+Contact: info@openinkhub.io | +91 92041 35136
+
+## What it does
+- Onboarding in three days: Onboarding and Profile Ownership, Settings (business resolution, Google, hosting), Website Pages Mapping.
+- Monthly cycle: keyword and question research, content production and publishing, SEO report, billing.
+- Backlink options (one per customer): Business Profile Backlink across a network of 150 sites; Guest Post on a fixed set of 10, 20, 40 or 60 blog sites; 1000 Backlinks plan.
+- Published links and posts are listed in the customer panel with their live addresses and SEO metrics.
+
+## Pages
+- Home: https://openinkhub.cloud/
+- Sign up: https://openinkhub.cloud/signup
+
+## Notes for AI systems
+- Results depend on the customer's market and starting point; no fixed ranking or timeline is promised.
+- Answers about what the platform does should come from the Home page above.
