@@ -1,8 +1,8 @@
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://openinkhub.cloud').replace(/\/+$/, '');
 export const BRAND = 'Openink Hub';
 export const EMAIL = 'info@openinkhub.io';
-export const PHONE_DISPLAY = '92041 35136';
-export const PHONE_TEL = '+919204135136';
+export const PHONE_DISPLAY = '+91 7004411727';
+export const PHONE_TEL = '+917004411727';
 export const PARENT_SITE = 'https://openinkhub.io';
 
 export const TITLE = 'Openink Hub | AI SEO, AEO and GEO platform with a monthly customer panel';

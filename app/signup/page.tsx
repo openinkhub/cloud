@@ -18,7 +18,7 @@ export default function Page() {
         <div className="wrap">
           <div className="card">
             <h1 style={{ fontSize: '1.8rem' }}>Sign up</h1>
-            <p>Sign-up is opening soon. To start your onboarding now, write to info@openinkhub.io or call 92041 35136.</p>
+            <p>Sign-up is opening soon. To start your onboarding now, write to info@openinkhub.io or call +91 7004411727.</p>
             <Link className="btn btn-ghost" href="/">Back to home</Link>
           </div>
         </div>
