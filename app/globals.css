@@ -190,3 +190,12 @@ section.tint { background: var(--tint); }
   .kv dd { margin-bottom: 8px; }
 }
 .pcard h2 { font-size: 1.3rem; }
+.form textarea { border: 1.5px solid #C9D2E3; border-radius: 10px; padding: 10px 14px; font: inherit; color: var(--ink); background: #fff; resize: vertical; }
+.form textarea:focus { border-color: var(--ink); }
+.form .btn[disabled] { opacity: .6; cursor: default; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.logo img { display: block; }
+.form input, .form textarea { width: 100%; min-width: 0; }
+.simple .wrap { min-width: 0; }
+.auth-card { width: 100%; }
+.form { text-align: left; }
