@@ -10,7 +10,7 @@ npm run build && npm start
 ```
 
 ## Environment (set in Hostinger, never committed)
-See `.env.example`: `NEXT_PUBLIC_SITE_URL`, `ENGINE_URL`.
+See `.env.example`: `NEXT_PUBLIC_SITE_URL`, `ENGINE_URL`, and `ENGINE_API_KEY` (server-only; same value as the Engine's `WP_ENGINE_API_KEY`, used for Layer results and invoices).
 
 ## SEO / AEO / GEO on the home page
 - One H1, answer-first "What is Openink Hub?" block, definitions of SEO / AEO / GEO, FAQ.

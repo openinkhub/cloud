@@ -1,0 +1,54 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { StatusChip } from '@/components/StatusChip';
+import { GROUPS, fmtDate } from '@/lib/layers';
+import { getLayers } from '@/lib/panel-data';
+import { requireCustomer } from '@/lib/session';
+
+export const metadata: Metadata = { title: 'Layers 1\u201359' };
+
+export default async function Page({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
+  const { token } = await requireCustomer();
+  const { month } = await searchParams;
+  const r = await getLayers(token, month && /^M\d{1,2}$/i.test(month) ? month : undefined);
+  if (!r.ok) return <><h1 className="ptitle">Layers 1&ndash;59</h1><p className="form-error" role="alert">Your layers could not be loaded right now. {r.message}</p></>;
+  const { months, month: cur, layers } = r.data;
+  const shown = layers.filter((l) => l.applicable);
+  const hidden = layers.length - shown.length;
+  return (
+    <>
+      <div className="phead">
+        <h1 className="ptitle">Layers 1&ndash;59</h1>
+        {months.length > 1 && (
+          <nav className="months" aria-label="Month">
+            {months.map((m) => <Link key={m.code} href={`/panel/layers?month=${m.code}`} className={m.code === cur ? 'on' : ''} aria-current={m.code === cur ? 'page' : undefined}>{m.code}</Link>)}
+          </nav>
+        )}
+      </div>
+      <p className="muted-note">{cur ? `Month ${cur}` : ''}{months.find((m) => m.code === cur)?.start ? ` \u00b7 ${fmtDate(months.find((m) => m.code === cur)!.start)} to ${fmtDate(months.find((m) => m.code === cur)!.end)}` : ''}. Open a layer once it is done to see its results.</p>
+      {GROUPS.map((g) => {
+        const rows = shown.filter((l) => l.layer >= g.from && l.layer <= g.to);
+        if (!rows.length) return null;
+        const done = rows.filter((l) => l.status === 'done').length;
+        return (
+          <section key={g.id} className="card pcard" aria-labelledby={`g-${g.id}`}>
+            <div className="phead"><div><h2 id={`g-${g.id}`}>{g.title}</h2><p className="muted-note">{g.note}</p></div><span className="count">{done} / {rows.length} done</span></div>
+            <ul className="plist">
+              {rows.map((l) => (
+                <li key={l.layer}>
+                  <span className="lno">L{l.layer}</span>
+                  <span className="lname">
+                    {l.built ? <Link href={`/panel/layers/${l.layer}${cur ? `?month=${cur}` : ''}`}>{l.name}</Link> : l.name}
+                    <small>{l.dayLabel}{l.scheduledDate ? ` \u00b7 ${fmtDate(l.scheduledDate)}` : ''}</small>
+                  </span>
+                  <StatusChip status={l.status} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+      {hidden > 0 && <p className="muted-note">{hidden} layer{hidden === 1 ? ' is' : 's are'} not part of this month or your plan.</p>}
+    </>
+  );
+}
