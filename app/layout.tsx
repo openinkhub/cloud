@@ -2,6 +2,13 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Jsonld } from '@/components/Jsonld';
 import { BRAND, DESCRIPTION, EMAIL, PARENT_SITE, PHONE_TEL, SITE_URL, TITLE } from '@/lib/site';
+import '@fontsource/fraunces/latin-500.css';
+import '@fontsource/fraunces/latin-600.css';
+import '@fontsource/fraunces/latin-500-italic.css';
+import '@fontsource/work-sans/latin-400.css';
+import '@fontsource/work-sans/latin-500.css';
+import '@fontsource/work-sans/latin-600.css';
+import '@fontsource/work-sans/latin-700.css';
 import './globals.css';
 
 export const metadata: Metadata = {

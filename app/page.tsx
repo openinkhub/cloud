@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { Jsonld } from '@/components/Jsonld';
+import { VisibilityBoard } from '@/components/VisibilityBoard';
 import { BRAND, DESCRIPTION, EMAIL, FAQS, SITE_URL } from '@/lib/site';
 
 const PAGE_DATA = [
@@ -33,18 +34,23 @@ export default function Home() {
     <>
       <Header />
       <main id="main">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="wrap">
-            <span className="eyebrow">AI SEO · AEO · GEO</span>
-            <h1 id="hero-title">Get found on Google and in AI answers, on a plan you can follow every month</h1>
-            <p className="lede">
-              {BRAND} is an AI-powered SEO platform. It does the research, content, publishing and backlinks for your business, and shows every step in one customer panel.
-            </p>
-            <div className="cta-row">
-              <Link className="btn btn-primary" href="/signup">Sign up</Link>
-              <Link className="btn btn-ghost" href="/login">Log in</Link>
+        <section className="hero hero2" aria-labelledby="hero-title">
+          <div className="wrap hero-grid">
+            <div className="hero-copy">
+              <span className="eyebrow">AI SEO · AEO · GEO</span>
+              <h1 id="hero-title" className="display">Get found on Google <em>and in AI answers,</em> on a plan you can follow every month</h1>
+              <p className="lede">
+                {BRAND} is an AI-powered SEO platform. It does the research, content, publishing and backlinks for your business, and shows every step in one customer panel.
+              </p>
+              <div className="cta-row">
+                <Link className="btn btn-primary" href="/signup">Sign up</Link>
+                <Link className="btn btn-ghost" href="/login">Log in</Link>
+              </div>
+              <p className="hero-note">New here? Sign up to start your 3-day onboarding. Already a customer? Log in to your panel.</p>
             </div>
-            <p className="hero-note">New here? Sign up to start your 3-day onboarding. Already a customer? Log in to your panel.</p>
+            <div className="hero-art"><VisibilityBoard /></div>
+          </div>
+          <div className="wrap">
             <div className="answer">
               <h2>What is Openink Hub?</h2>
               <p>
@@ -55,10 +61,27 @@ export default function Home() {
           </div>
         </section>
 
+        <div className="engines" aria-label="Where your business gets found">
+          <div className="wrap engines-row">
+            <span>Found on</span>
+            {['Google', 'Bing', 'ChatGPT', 'Gemini', 'Claude', 'Perplexity'].map((n) => <b key={n}>{n}</b>)}
+          </div>
+        </div>
+
+        <section className="stats" aria-label="At a glance">
+          <div className="wrap stats-row">
+            <div><strong>3</strong><span>day onboarding</span></div>
+            <div><strong>150</strong><span>site backlink network</span></div>
+            <div><strong>10–60</strong><span>guest post sites</span></div>
+            <div><strong>1000</strong><span>backlink schedule</span></div>
+            <div><strong>Monthly</strong><span>report in your panel</span></div>
+          </div>
+        </section>
+
         <section className="block" id="what" aria-labelledby="what-title">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="what-title">What Openink Hub does for your business</h2>
+              <h2 id="what-title" className="display">What Openink Hub does for your business</h2>
               <p>One platform covers the three ways people now find businesses: classic search, direct answers, and AI assistants.</p>
             </div>
             <div className="grid g3">
@@ -84,7 +107,7 @@ export default function Home() {
         <section className="block tint" id="how" aria-labelledby="how-title">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="how-title">How it works: three days to get set up</h2>
+              <h2 id="how-title" className="display">How it works: three days to get set up</h2>
               <p>Onboarding is short and fixed. After that, work runs on a monthly cycle and you follow it in your panel.</p>
             </div>
             <ol className="steps">
@@ -114,7 +137,7 @@ export default function Home() {
         <section className="block" id="backlinks" aria-labelledby="bl-title">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="bl-title">Backlink options, one chosen for each customer</h2>
+              <h2 id="bl-title" className="display">Backlink options, one chosen for each customer</h2>
               <p>Each option is shown in your panel with the site, the date, the published link and its SEO measurements.</p>
             </div>
             <div className="grid g3">
@@ -140,7 +163,7 @@ export default function Home() {
         <section className="block tint" aria-labelledby="see-title">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="see-title">What you see in your customer panel</h2>
+              <h2 id="see-title" className="display">What you see in your customer panel</h2>
             </div>
             <div className="grid g2">
               <ul className="check">
@@ -160,7 +183,7 @@ export default function Home() {
         <section className="block" id="faq" aria-labelledby="faq-title">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="faq-title">Frequently asked questions</h2>
+              <h2 id="faq-title" className="display">Frequently asked questions</h2>
             </div>
             <div className="faq">
               {FAQS.map((f, i) => (
@@ -175,7 +198,7 @@ export default function Home() {
 
         <section className="final" aria-labelledby="final-title">
           <div className="wrap">
-            <h2 id="final-title">Start with a 3-day onboarding</h2>
+            <h2 id="final-title" className="display">Start with a 3-day onboarding</h2>
             <p>Sign up to set up your profile, or log in to see this month&apos;s progress. Questions? Write to {EMAIL}.</p>
             <div className="cta-row">
               <Link className="btn btn-primary" href="/signup">Sign up</Link>

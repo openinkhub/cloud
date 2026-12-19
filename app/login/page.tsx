@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { Footer } from '@/components/Footer';
-import { Header } from '@/components/Header';
+import { AuthShell } from '@/components/AuthShell';
 import { engine } from '@/lib/engine';
 import { sessionToken } from '@/lib/session';
 
@@ -27,26 +26,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
   if (saved && !e && (await engine('/api/v1/portal/me', { token: saved })).ok) redirect('/panel');
   const error = e ? ERRORS[e] : '';
   return (
-    <>
-      <Header />
-      <main id="main" className="simple">
-        <div className="wrap">
-          <div className="card auth-card">
-            <h1 style={{ fontSize: '1.8rem' }}>Log in</h1>
-            <p>Use the email or login name and the password you already have.</p>
-            {error && <p className="form-error" role="alert">{error}</p>}
-            <form method="post" action="/api/login" className="form">
-              <label htmlFor="identifier">Email or login name</label>
-              <input id="identifier" name="identifier" type="text" autoComplete="username" required maxLength={120} />
-              <label htmlFor="password">Password</label>
-              <input id="password" name="password" type="password" autoComplete="current-password" required maxLength={200} />
-              <button className="btn btn-primary" type="submit">Log in</button>
-            </form>
-            <p className="muted-note">New to Openink Hub? <Link href="/signup">Sign up</Link>. Forgot your password? Write to info@openinkhub.io.</p>
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </>
+    <AuthShell mode="login">
+      <h1 className="auth-title">Welcome back</h1>
+      <p className="auth-lead">Log in with your email or login name.</p>
+      {error && <p className="form-error" role="alert">{error}</p>}
+      <form method="post" action="/api/login" className="form">
+        <label htmlFor="identifier">Email or login name</label>
+        <input id="identifier" name="identifier" type="text" autoComplete="username" required maxLength={120} />
+        <label htmlFor="password">Password</label>
+        <input id="password" name="password" type="password" autoComplete="current-password" required maxLength={200} />
+        <button className="btn btn-primary" type="submit">Log in</button>
+      </form>
+      <p className="muted-note">New to Openink Hub? <Link href="/signup">Sign up</Link>. Forgot your password? Write to info@openinkhub.io.</p>
+    </AuthShell>
   );
 }
