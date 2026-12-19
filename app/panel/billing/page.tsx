@@ -23,7 +23,7 @@ export default async function Page() {
       <section className="card pcard">
         <h2>Your plan</h2>
         <dl className="kv">
-          <dt>Backlink plan</dt><dd>{me.backlinkPlan ? PLAN[me.backlinkPlan] + (me.backlinkPlan === 'guest_post' && me.guestPostLayer ? ` (Layer ${me.guestPostLayer})` : '') : 'Not chosen yet'}</dd>
+          <dt>Service</dt><dd>{me.servicePlanLabel ? `${me.servicePlanLabel}${me.servicePrice != null ? ` \u00b7 \u20b9${me.servicePrice.toLocaleString('en-IN')}` : ''}` : me.backlinkPlan ? PLAN[me.backlinkPlan] + (me.backlinkPlan === 'guest_post' && me.guestPostLayer ? ` (Layer ${me.guestPostLayer})` : '') : 'Not chosen yet'}</dd>
           <dt>Account created</dt><dd>{fmtDate(me.actDate) || '\u2014'}</dd>
         </dl>
       </section>

@@ -8,7 +8,7 @@ import { requireCustomer } from '@/lib/session';
 export const metadata: Metadata = { title: 'Layers 1\u201359' };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
-  const { token } = await requireCustomer();
+  const { token, me } = await requireCustomer();
   const { month } = await searchParams;
   const r = await getLayers(token, month && /^M\d{1,2}$/i.test(month) ? month : undefined);
   if (!r.ok) return <><h1 className="ptitle">Layers 1&ndash;59</h1><p className="form-error" role="alert">Your layers could not be loaded right now. {r.message}</p></>;
@@ -26,6 +26,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
         )}
       </div>
       <p className="muted-note">{cur ? `Month ${cur}` : ''}{months.find((m) => m.code === cur)?.start ? ` \u00b7 ${fmtDate(months.find((m) => m.code === cur)!.start)} to ${fmtDate(months.find((m) => m.code === cur)!.end)}` : ''}. Open a layer once it is done to see its results.</p>
+      {!shown.length && (
+        <section className="card pcard">
+          <p>{me.servicePlan === 'gmb' ? 'Your GMB Profile service is active. Our team sets up your Google Business Profile and will contact you. There are no layers for this service.' : 'No layers are scheduled yet. They appear here as soon as your month cycle starts.'}</p>
+        </section>
+      )}
       {GROUPS.map((g) => {
         const rows = shown.filter((l) => l.layer >= g.from && l.layer <= g.to);
         if (!rows.length) return null;

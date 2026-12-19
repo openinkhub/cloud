@@ -12,6 +12,7 @@ export type Me = {
   contactName: string | null; contactEmail: string | null; contactPhone: string | null; address: string | null;
   loginEmail: string | null; login: string | null; status: string; actDate: string | null;
   backlinkPlan: string | null; guestPostLayer: number | null; onboardingCompleted: boolean;
+  servicePlan: string | null; servicePlanLabel: string | null; servicePrice: number | null; needsPlan: boolean; onboardingPending: boolean; onboardingUrl: string | null;
 };
 
 export async function sessionToken(): Promise<string | null> {

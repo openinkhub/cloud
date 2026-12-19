@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { PanelNav } from '@/components/PanelNav';
+import { OnboardingPending } from '@/components/OnboardingPending';
+import { PlanChooser, type PlanItem } from '@/components/PlanChooser';
+import { engine } from '@/lib/engine';
 import { requireCustomer } from '@/lib/session';
 
 export const metadata: Metadata = {
@@ -11,7 +14,15 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
-  const { me } = await requireCustomer();
+  const { me, token } = await requireCustomer();
+  // First-login gates: choose a service, then (Business Profile and SEO plans only) finish onboarding. Until then nothing else is shown.
+  let gate: React.ReactNode = null;
+  if (me.needsPlan) {
+    const r = await engine<PlanItem[]>('/api/v1/portal/plans', { token });
+    gate = r.ok ? <PlanChooser plans={r.data} /> : <p className="form-error" role="alert">The services could not be loaded right now. {r.message}</p>;
+  } else if (me.onboardingPending) {
+    gate = <OnboardingPending url={me.onboardingUrl} label={me.servicePlanLabel || 'your service'} />;
+  }
   return (
     <div className="panel">
       <header className="panel-top">
@@ -24,8 +35,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         </div>
       </header>
       <div className="panel-body">
-        <aside className="panel-side"><PanelNav /></aside>
-        <main id="main" className="panel-main">{children}</main>
+        {!gate && <aside className="panel-side"><PanelNav /></aside>}
+        <main id="main" className={`panel-main${gate ? ' gate' : ''}`}>{gate ?? children}</main>
       </div>
     </div>
   );
