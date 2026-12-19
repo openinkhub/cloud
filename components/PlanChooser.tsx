@@ -25,8 +25,10 @@ export function PlanChooser({ plans }: { plans: PlanItem[] }) {
       const j = await res.json().catch(() => ({}));
       if (res.ok && j.ok) { router.refresh(); return; }
       if (res.status === 401) { window.location.href = '/login?e=expired'; return; }
-      setError(j.message || 'Something went wrong. Please try again.');
-    } catch { setError('We could not reach the server. Please try again.'); }
+      setError((j.message || 'Something went wrong. Please try again.') + ` (code ${res.status})`);
+      // The choice may have been saved even if the answer failed: reload so the panel shows the real state.
+      if (res.status >= 500 || res.status === 409) router.refresh();
+    } catch { setError('We could not reach the server. Please try again.'); router.refresh(); }
     setBusy(false);
   }
 

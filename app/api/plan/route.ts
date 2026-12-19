@@ -17,5 +17,7 @@ export async function POST(req: NextRequest) {
   try { b = await req.json(); } catch { return NextResponse.json({ ok: false, message: 'Invalid request.' }, { status: 400 }); }
   const r = await engine<any>('/api/v1/portal/plan', { token, method: 'POST', body: { plan: String(b?.plan ?? '').slice(0, 40) } });
   if (r.ok) return NextResponse.json({ ok: true, ...r.data });
-  return NextResponse.json({ ok: false, message: r.status === 0 || r.status >= 500 ? 'We could not save your choice right now. Please try again.' : r.message }, { status: r.status || 502 });
+  if (r.status === 409) return NextResponse.json({ ok: false, message: r.message }, { status: 409 });
+  console.error('plan choice failed', r.status, r.message);
+  return NextResponse.json({ ok: false, message: r.status === 0 ? 'The service did not answer in time. Reload this page to see whether your choice was saved.' : 'We could not save your choice right now. Reload this page, then try again.' }, { status: r.status || 502 });
 }
