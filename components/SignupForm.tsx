@@ -1,11 +1,14 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export function SignupForm() {
   const [state, setState] = useState<'idle' | 'sending'>('idle');
   const [error, setError] = useState('');
   const [exists, setExists] = useState(false);
   const [show, setShow] = useState(false);
+
+  // Gets the signed sign-up cookie as soon as the page opens (the server refuses sign-ups without it).
+  useEffect(() => { fetch('/api/signup/token', { cache: 'no-store' }).catch(() => {}); }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -17,6 +20,7 @@ export function SignupForm() {
       const res = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const j = await res.json().catch(() => ({}));
       if (res.ok && j.ok) { window.location.href = j.loggedIn ? '/panel' : '/login'; return; }
+      if (/reload the page/i.test(j.message || '')) fetch('/api/signup/token', { cache: 'no-store' }).catch(() => {});
       setError(j.message || 'Something went wrong. Please try again.');
       setExists(!!j.exists);
     } catch {
