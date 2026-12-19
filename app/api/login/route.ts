@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { engine } from '@/lib/engine';
+import { seeOther } from '@/lib/redirect';
 import { SESSION_COOKIE, SESSION_MAX_AGE } from '@/lib/session';
 
 // Same-site form post only (no JavaScript needed). The Engine checks the password; a customer token comes back and is kept in an httpOnly cookie.
@@ -8,7 +9,7 @@ function sameOrigin(req: NextRequest) {
   if (!o) return true;
   try { return new URL(o).host === req.headers.get('host'); } catch { return false; }
 }
-const back = (req: NextRequest, to: string) => NextResponse.redirect(new URL(to, req.url), 303);
+const back = (_req: NextRequest, to: string) => seeOther(to);
 
 export async function POST(req: NextRequest) {
   if (!sameOrigin(req)) return back(req, '/login?e=invalid');
