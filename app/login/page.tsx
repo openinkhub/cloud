@@ -21,8 +21,8 @@ const ERRORS: Record<string, string> = {
   down: 'We could not reach the server. Please try again in a moment.',
 };
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ e?: string }> }) {
-  const { e } = await searchParams;
+export default async function Page({ searchParams }: { searchParams: Promise<{ e?: string; ok?: string }> }) {
+  const { e, ok } = await searchParams;
   // Only skip the form when the Engine still accepts the saved session (a stale cookie must not cause a redirect loop).
   const saved = await sessionToken();
   if (saved && !e && (await engine('/api/v1/portal/me', { token: saved })).ok) redirect('/panel');
@@ -32,6 +32,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
       <h1 className="auth-title">Welcome back</h1>
       <p className="auth-lead">Log in with your email or login name.</p>
       {error && <p className="form-error" role="alert">{error}</p>}
+      {ok === 'reset' && !error && <p className="form-ok" role="status">Your password was changed. Log in with the new password.</p>}
       <form method="post" action="/api/login" className="form">
         <label htmlFor="identifier">Email or login name</label>
         <input id="identifier" name="identifier" type="text" autoComplete="username" required maxLength={120} />
@@ -40,7 +41,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
         <Turnstile siteKey={process.env.TURNSTILE_SITE_KEY || ''} />
         <button className="btn btn-primary" type="submit">Log in</button>
       </form>
-      <p className="muted-note">New to Openink Hub? <Link href="/signup">Sign up</Link>. Forgot your password? Write to info@openinkhub.io.</p>
+      <p className="muted-note">New to Openink Hub? <Link href="/signup">Sign up</Link>. <Link href="/forgot-password">Forgot your password?</Link></p>
     </AuthShell>
   );
 }

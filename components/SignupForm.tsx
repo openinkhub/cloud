@@ -1,15 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Turnstile } from './Turnstile';
-
-// The same rules as the Engine (src/portal/password.ts): shown while the customer types.
-const RULES: [string, (p: string) => boolean][] = [
-  ['At least 10 characters', (p) => p.length >= 10],
-  ['One lowercase letter (a-z)', (p) => /[a-z]/.test(p)],
-  ['One capital letter (A-Z)', (p) => /[A-Z]/.test(p)],
-  ['One number (0-9)', (p) => /\d/.test(p)],
-  ['One special character, for example ! @ # $ % & *', (p) => /[^A-Za-z0-9\s]/.test(p)],
-];
+import { RULES } from '@/lib/password-rules';
 
 export function SignupForm({ siteKey = '' }: { siteKey?: string }) {
   const [state, setState] = useState<'idle' | 'sending'>('idle');

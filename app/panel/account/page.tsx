@@ -2,6 +2,14 @@ import type { Metadata } from 'next';
 import { Fragment } from 'react';
 import { fmtDate } from '@/lib/layers';
 import { requireCustomer } from '@/lib/session';
+import { ChangePasswordForm } from '@/components/ChangePasswordForm';
+
+const PasswordCard = () => (
+  <section className="card pcard">
+    <h2>Change password</h2>
+    <ChangePasswordForm />
+  </section>
+);
 
 export const metadata: Metadata = { title: 'Account & profile' };
 
@@ -31,6 +39,7 @@ export default async function Page() {
           <dl className="kv">{Array.from({ length: n }, (_, i) => <Fragment key={i}><dt>Page {i + 1}</dt><dd>{sf.pages[i] || '\u2014'}{sf.keywords[i] ? ` \u00b7 ${sf.keywords[i]}` : ''}</dd></Fragment>)}</dl>
           <p className="muted-note">To change these details, write to info@openinkhub.io. Online editing comes in the next release.</p>
         </section>
+        <PasswordCard />
       </>
     );
   }
@@ -41,6 +50,7 @@ export default async function Page() {
         <dl className="kv">{rows.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd>{v || '\u2014'}</dd></Fragment>)}</dl>
         <p className="muted-note">To change these details, write to info@openinkhub.io. Online editing comes in the next release.</p>
       </section>
+      <PasswordCard />
     </>
   );
 }
