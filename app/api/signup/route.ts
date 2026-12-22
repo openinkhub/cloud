@@ -38,13 +38,14 @@ export async function POST(req: NextRequest) {
   const pick = (k: string, n: number) => String(b?.[k] ?? '').slice(0, n);
   const email = pick('email', 160).trim();
   const password = pick('password', 100);
-  const r = await engine('/api/v1/portal/signup', { method: 'POST', apiKey: true, body: { email, password, phone: pick('phone', 30), website: pick('website', 200), hp: pick('hp', 50), clientIp: clientIp(req), clientUa: clientUa(req) } });
+  const r = await engine('/api/v1/portal/signup', { method: 'POST', apiKey: true, body: { email, password, phone: pick('phone', 30), website: pick('website', 200), hp: pick('hp', 50), cfToken: pick('cfToken', 2048), clientIp: clientIp(req), clientUa: clientUa(req) } });
   if (!r.ok) {
     if (r.status === 400 || r.status === 409) return NextResponse.json({ ok: false, message: r.message, exists: r.status === 409 }, { status: r.status });
     if (r.status === 429) return NextResponse.json({ ok: false, message: 'Too many requests. Please try again later.' }, { status: 429 });
     return NextResponse.json({ ok: false, message: 'We could not create your account right now. Please try again, or write to info@openinkhub.io.' }, { status: 502 });
   }
-  const l = await engine<{ token: string }>('/api/v1/portal/login', { method: 'POST', body: { identifier: email, password } });
+  // The bot check was just passed for this sign-up (its answer is single-use), so the automatic sign-in skips it.
+  const l = await engine<{ token: string }>('/api/v1/portal/login', { method: 'POST', apiKey: true, body: { identifier: email, password, clientIp: clientIp(req), skipCheck: true } });
   consume(tok.nonce);
   const res = NextResponse.json({ ok: true, loggedIn: l.ok });
   res.cookies.set(SIGNUP_COOKIE, '', { path: '/api/signup', maxAge: 0 });

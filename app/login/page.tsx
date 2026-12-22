@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { AuthShell } from '@/components/AuthShell';
+import { Turnstile } from '@/components/Turnstile';
 import { engine } from '@/lib/engine';
 import { sessionToken } from '@/lib/session';
 
@@ -15,6 +16,7 @@ const ERRORS: Record<string, string> = {
   invalid: 'That login or password is not correct.',
   blocked: 'This account is temporarily blocked. Please contact info@openinkhub.io.',
   rate: 'Too many attempts. Please wait a few minutes and try again.',
+  check: 'The security check did not pass. Please try again.',
   expired: 'Your session ended. Please log in again.',
   down: 'We could not reach the server. Please try again in a moment.',
 };
@@ -35,6 +37,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
         <input id="identifier" name="identifier" type="text" autoComplete="username" required maxLength={120} />
         <label htmlFor="password">Password</label>
         <input id="password" name="password" type="password" autoComplete="current-password" required maxLength={200} />
+        <Turnstile siteKey={process.env.TURNSTILE_SITE_KEY || ''} />
         <button className="btn btn-primary" type="submit">Log in</button>
       </form>
       <p className="muted-note">New to Openink Hub? <Link href="/signup">Sign up</Link>. Forgot your password? Write to info@openinkhub.io.</p>

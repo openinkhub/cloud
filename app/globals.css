@@ -353,3 +353,11 @@ body { font-family: var(--sans); }
 .pw input { padding-right: 62px; }
 .pw-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--ink-soft); font: inherit; font-size: .85rem; font-weight: 600; padding: 6px 8px; cursor: pointer; border-radius: 8px; }
 .pw-toggle:hover { background: var(--tint); color: var(--ink); }
+
+/* Password rules shown while signing up */
+.pw-rules { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; font-size: .88rem; color: var(--ink-soft); }
+.pw-rules li { display: flex; gap: 8px; align-items: baseline; }
+.pw-rules li.ok { color: #1B6E3C; }
+.form-2 .fld.wide, .form-2 .ts-box { grid-column: 1 / -1; }
+.ts-box { margin: 4px 0; min-height: 65px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
