@@ -12,6 +12,15 @@ export const GROUPS: { id: string; title: string; note: string; from: number; to
   { id: 'offpage', title: 'Off Page SEO \u00b7 Backlinks', note: 'Only the backlink plan chosen for your account is shown (Layers 30\u201359)', from: 30, to: 59 },
 ];
 
+// The Off Page group names only what the account has: a Guest Post customer sees their one Guest Post Layer, a Backlinks 500 / 1000 customer sees the Layers 35\u201359 of their plan.
+export function offPageGroup(g: (typeof GROUPS)[number], plan: string | null | undefined, guestLayer: number | null | undefined) {
+  if (plan === 'guest_post' && guestLayer) return { ...g, title: 'Guest Post', note: `Your Guest Post Layer (Layer ${guestLayer}).`, from: guestLayer, to: guestLayer };
+  if (plan === 'backlinks_500') return { ...g, title: 'Backlinks 500', note: 'Layers 35\u201347 (Day 6\u201318). One Layer per day.', from: 35, to: 47 };
+  if (plan === 'backlinks_1000') return { ...g, title: 'Backlinks 1000', note: 'Layers 35\u201359 (Day 6\u201330). One Layer per day.', from: 35, to: 59 };
+  if (plan === 'business_profile') return { ...g, title: 'Business Profile Link', note: 'Layer 30', from: 30, to: 30 };
+  return g;
+}
+
 export const STATUS: Record<string, { label: string; cls: string }> = {
   done: { label: 'Done', cls: 'st-done' },
   in_progress: { label: 'In progress', cls: 'st-progress' },

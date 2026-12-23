@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'Billing' };
 
 type Invoice = { monthCode: string | null; cycleStart: string | null; cycleEnd: string | null; invoiceDate: string | null; invoiceNo: string | null; amount: number | string | null; currency: string | null; status: string | null; paidDate: string | null; fileUrl: string | null; fileName: string | null };
 
-const PLAN: Record<string, string> = { business_profile: 'Business Profile Link', guest_post: 'Guest Post', backlinks_1000: '1000 Backlinks' };
+const PLAN: Record<string, string> = { business_profile: 'Business Profile Link', guest_post: 'Guest Post', backlinks_500: '500 Backlinks', backlinks_1000: '1000 Backlinks' };
 
 export default async function Page() {
   const { me } = await requireCustomer();

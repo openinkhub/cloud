@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StatusChip } from '@/components/StatusChip';
-import { GROUPS, fmtDate, layerHeading } from '@/lib/layers';
+import { GROUPS, fmtDate, layerHeading, offPageGroup } from '@/lib/layers';
 import { getLayers } from '@/lib/panel-data';
 import { requireCustomer } from '@/lib/session';
 
@@ -31,7 +31,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           <p>{me.servicePlan === 'gmb' ? 'Your GMB Profile service is active. Our team sets up your Google Business Profile and will contact you. There are no layers for this service.' : 'No layers are scheduled yet. They appear here as soon as your month cycle starts.'}</p>
         </section>
       )}
-      {GROUPS.map((g) => {
+      {GROUPS.map((g0) => {
+        const g = g0.id === 'offpage' ? offPageGroup(g0, me.backlinkPlan, me.guestPostLayer) : g0;
         const rows = shown.filter((l) => l.layer >= g.from && l.layer <= g.to);
         if (!rows.length) return null;
         const done = rows.filter((l) => l.status === 'done').length;
