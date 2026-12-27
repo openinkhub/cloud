@@ -2,7 +2,7 @@ export type LayerRow = {
   layer: number; name: string; section: string; sectionLabel: string; subsection: string; dayLabel: string;
   scheduledDate: string | null; applicable: boolean; status: string; completedAt: string | null; built: boolean;
 };
-export type LayerList = { months: { code: string; index: number; start: string | null; end: string | null }[]; month: string | null; layers: LayerRow[] };
+export type LayerList = { months: { code: string; index: number; start: string | null; end: string | null }[]; month: string | null; layers: LayerRow[]; locked?: { note: string; billing: { invoiceNo: string; amount: number; amountPaid: number; balance: number; status: string } | null } | null };
 
 // How Layers 1-59 are laid out on the page (the same order the Engine runs them).
 export const GROUPS: { id: string; title: string; note: string; from: number; to: number }[] = [

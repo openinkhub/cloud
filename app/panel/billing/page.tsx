@@ -5,8 +5,9 @@ import { requireCustomer } from '@/lib/session';
 
 export const metadata: Metadata = { title: 'Billing' };
 
-type Invoice = { monthCode: string | null; cycleStart: string | null; cycleEnd: string | null; invoiceDate: string | null; invoiceNo: string | null; amount: number | string | null; currency: string | null; status: string | null; paidDate: string | null; fileUrl: string | null; fileName: string | null };
+type Invoice = { monthCode: string | null; cycleStart: string | null; cycleEnd: string | null; invoiceDate: string | null; invoiceNo: string | null; amount: number | string | null; currency: string | null; status: string | null; amountPaid?: number | null; balance?: number | null; paidDate: string | null; fileUrl: string | null; fileName: string | null };
 
+const STATUS: Record<string, string> = { paid: 'Paid', partial: 'Partially paid', unpaid: 'Unpaid' };
 const PLAN: Record<string, string> = { business_profile: 'Business Profile Link', guest_post: 'Guest Post', backlinks_500: '500 Backlinks', backlinks_1000: '1000 Backlinks' };
 
 export default async function Page() {
@@ -33,14 +34,15 @@ export default async function Page() {
         {!error && !invoices.length && <p>No invoices yet.</p>}
         {invoices.length > 0 && (
           <div className="layer-html"><table>
-            <thead><tr><th>Invoice</th><th>Date</th><th>Cycle</th><th>Amount</th><th>Status</th><th>File</th></tr></thead>
+            <thead><tr><th>Invoice</th><th>Date</th><th>Cycle</th><th>Amount</th><th>Paid / balance</th><th>Status</th><th>File</th></tr></thead>
             <tbody>{invoices.map((i, k) => (
               <tr key={`${i.invoiceNo}-${k}`}>
                 <td>{i.invoiceNo || '\u2014'}{i.monthCode ? <><br /><small>{i.monthCode}</small></> : null}</td>
                 <td>{fmtDate(i.invoiceDate)}</td>
                 <td>{fmtDate(i.cycleStart)}{i.cycleEnd ? ` \u2013 ${fmtDate(i.cycleEnd)}` : ''}</td>
                 <td>{i.amount != null ? `${i.currency || ''} ${i.amount}`.trim() : '\u2014'}</td>
-                <td>{i.status || '\u2014'}{i.paidDate ? <><br /><small>Paid {fmtDate(i.paidDate)}</small></> : null}</td>
+                <td>{i.amountPaid != null ? `${i.currency || ''} ${i.amountPaid}`.trim() : '\u2014'}{i.balance ? <><br /><small>Balance {`${i.currency || ''} ${i.balance}`.trim()}</small></> : null}</td>
+                <td>{(i.status && STATUS[i.status]) || i.status || '\u2014'}{i.paidDate ? <><br /><small>Paid {fmtDate(i.paidDate)}</small></> : null}</td>
                 <td>{i.fileUrl ? <a href={i.fileUrl} target="_blank" rel="noopener noreferrer">{i.fileName || 'Download'}</a> : '\u2014'}</td>
               </tr>))}</tbody>
           </table></div>

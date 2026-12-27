@@ -12,7 +12,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
   const { month } = await searchParams;
   const r = await getLayers(token, month && /^M\d{1,2}$/i.test(month) ? month : undefined);
   if (!r.ok) return <><h1 className="ptitle">Layers 1&ndash;59</h1><p className="form-error" role="alert">Your layers could not be loaded right now. {r.message}</p></>;
-  const { months, month: cur, layers } = r.data;
+  const { months, month: cur, layers, locked } = r.data;
   const shown = layers.filter((l) => l.applicable);
   const hidden = layers.length - shown.length;
   return (
@@ -26,6 +26,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
         )}
       </div>
       <p className="muted-note">{cur ? `Month ${cur}` : ''}{months.find((m) => m.code === cur)?.start ? ` \u00b7 ${fmtDate(months.find((m) => m.code === cur)!.start)} to ${fmtDate(months.find((m) => m.code === cur)!.end)}` : ''}. Open a layer once it is done to see its results.</p>
+      {locked && (
+        <section className="card pcard" role="status">
+          <h2>Awaiting payment</h2>
+          <p>{locked.note}</p>
+          <p className="muted-note">Your results for this month appear here as soon as the payment is recorded. See <Link href="/panel/billing">Billing</Link> or write to info@openinkhub.io.</p>
+        </section>
+      )}
       {!shown.length && (
         <section className="card pcard">
           <p>{me.servicePlan === 'gmb' ? 'Your GMB Profile service is active. Our team sets up your Google Business Profile and will contact you. There are no layers for this service.' : 'No layers are scheduled yet. They appear here as soon as your month cycle starts.'}</p>
