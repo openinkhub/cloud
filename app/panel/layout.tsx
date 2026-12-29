@@ -5,6 +5,7 @@ import { PanelNav } from '@/components/PanelNav';
 import { OnboardingPending } from '@/components/OnboardingPending';
 import { PlanChooser, type PlanItem } from '@/components/PlanChooser';
 import { engine } from '@/lib/engine';
+import { layersScope } from '@/lib/layers';
 import { requireCustomer } from '@/lib/session';
 
 export const metadata: Metadata = {
@@ -35,7 +36,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         </div>
       </header>
       <div className="panel-body">
-        {!gate && <aside className="panel-side"><PanelNav /></aside>}
+        {!gate && <aside className="panel-side"><PanelNav layersLabel={layersScope(me).none ? null : layersScope(me).nav} /></aside>}
         <main id="main" className={`panel-main${gate ? ' gate' : ''}`}>{gate ?? children}</main>
       </div>
     </div>

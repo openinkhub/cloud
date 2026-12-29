@@ -38,3 +38,17 @@ export function fmtDate(d: string | null | undefined) {
 export function layerHeading(l: { layer: number; dayLabel: string; scheduledDate: string | null; name: string }) {
   return ['Layer ' + l.layer, l.dayLabel, fmtDate(l.scheduledDate), l.name].filter(Boolean).join(' \u00b7 ');
 }
+
+// The label for the Layers section follows the service the customer chose (nothing says "1\u201359" to a Business Profile customer).
+// nav = sidebar text, title = page heading, single = the service has exactly one Layer (no list to go back to), none = no Layers (GMB).
+export type LayersScope = { nav: string; title: string; single: boolean; none: boolean };
+export function layersScope(me: { servicePlan?: string | null; backlinkPlan?: string | null; guestPostLayer?: number | null }): LayersScope {
+  const seo = !!me.servicePlan && me.servicePlan.startsWith('seo_');
+  if (me.servicePlan === 'gmb') return { nav: 'Layers', title: 'Layers', single: false, none: true };
+  if (!seo && me.backlinkPlan === 'business_profile') return { nav: 'Layer 30', title: 'Layer 30 \u00b7 Business Profile Link', single: true, none: false };
+  if (!seo && me.backlinkPlan === 'guest_post' && me.guestPostLayer) return { nav: 'Layer ' + me.guestPostLayer, title: 'Layer ' + me.guestPostLayer + ' \u00b7 Guest Post', single: true, none: false };
+  if (!seo && me.backlinkPlan === 'backlinks_500') return { nav: 'Layers 35\u201347', title: 'Layers 35\u201347 \u00b7 Backlinks 500', single: false, none: false };
+  if (!seo && me.backlinkPlan === 'backlinks_1000') return { nav: 'Layers 35\u201359', title: 'Layers 35\u201359 \u00b7 Backlinks 1000', single: false, none: false };
+  if (seo && !me.backlinkPlan) return { nav: 'Layers 1\u201329', title: 'Layers 1\u201329 \u00b7 SEO', single: false, none: false };
+  return { nav: 'Layers 1\u201359', title: 'Layers 1\u201359', single: false, none: false };
+}

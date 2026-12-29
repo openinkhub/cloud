@@ -8,6 +8,7 @@ export default async function Page() {
   const { token, me } = await requireCustomer();
   const r = await getLayers(token);
   const layers = r.ok ? r.data.layers.filter((l) => l.applicable) : [];
+  const month = r.ok ? r.data.month : null;
   const done = layers.filter((l) => l.status === 'done').length;
   const pct = layers.length ? Math.round((done / layers.length) * 100) : 0;
   const today = new Date().toISOString().slice(0, 10);
@@ -24,11 +25,11 @@ export default async function Page() {
       {!r.ok && <p className="form-error" role="alert">Your layers could not be loaded right now. {r.message}</p>}
       {me.actDate && <p className="muted-note">Account created {fmtDate(me.actDate)}.</p>}
       <section className="card pcard">
-        <div className="phead"><h2>Coming up</h2><Link href="/panel/layers" className="btn btn-ghost btn-sm">All layers</Link></div>
+        <div className="phead"><h2>Coming up</h2></div>
         {next.length ? (
           <ul className="plist">
             {next.map((l) => (
-              <li key={l.layer}><span className="lno">L{l.layer}</span><span className="lname">{l.name}<small>{l.dayLabel}{l.scheduledDate ? ` \u00b7 ${fmtDate(l.scheduledDate)}` : ''}</small></span><StatusChip status={l.status} /></li>
+              <li key={l.layer}><span className="lno">L{l.layer}</span><span className="lname"><Link href={`/panel/layers/${l.layer}${month ? `?month=${month}` : ''}`}>{l.name}</Link><small>{l.dayLabel}{l.scheduledDate ? ` \u00b7 ${fmtDate(l.scheduledDate)}` : ''}</small></span><StatusChip status={l.status} /></li>
             ))}
           </ul>
         ) : <p>Nothing scheduled right now.</p>}

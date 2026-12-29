@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { StatusChip } from '@/components/StatusChip';
 import { engine } from '@/lib/engine';
-import { fmtDate, layerHeading } from '@/lib/layers';
+import { fmtDate, layerHeading, layersScope } from '@/lib/layers';
 import { getLayers } from '@/lib/panel-data';
 import { safeHtml } from '@/lib/safe-html';
 import { requireCustomer } from '@/lib/session';
@@ -48,7 +48,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   }
   return (
     <>
-      <p className="crumb"><Link href={`/panel/layers${row ? `?month=${list.ok ? list.data.month : ''}` : ''}`}>&larr; All layers</Link></p>
+      <p className="crumb">{layersScope(me).single ? <Link href="/panel">&larr; Dashboard</Link> : <Link href={`/panel/layers${row ? `?month=${list.ok ? list.data.month : ''}` : ''}`}>&larr; {layersScope(me).nav}</Link>}</p>
       <div className="phead"><h1 className="ptitle">{layerHeading(row)}</h1><StatusChip status={row.status} /></div>
       {layerNo <= 3 && <p className="muted-note">{PROFILE[layerNo]}</p>}
       <section className="card pcard">{body}</section>

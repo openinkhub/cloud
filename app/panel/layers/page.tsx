@@ -1,24 +1,28 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StatusChip } from '@/components/StatusChip';
-import { GROUPS, fmtDate, layerHeading, offPageGroup } from '@/lib/layers';
+import { GROUPS, fmtDate, layerHeading, layersScope, offPageGroup } from '@/lib/layers';
 import { getLayers } from '@/lib/panel-data';
 import { requireCustomer } from '@/lib/session';
 
-export const metadata: Metadata = { title: 'Layers 1\u201359' };
+export async function generateMetadata(): Promise<Metadata> {
+  const { me } = await requireCustomer();
+  return { title: layersScope(me).title };
+}
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
   const { token, me } = await requireCustomer();
   const { month } = await searchParams;
+  const scope = layersScope(me);
   const r = await getLayers(token, month && /^M\d{1,2}$/i.test(month) ? month : undefined);
-  if (!r.ok) return <><h1 className="ptitle">Layers 1&ndash;59</h1><p className="form-error" role="alert">Your layers could not be loaded right now. {r.message}</p></>;
+  if (!r.ok) return <><h1 className="ptitle">{scope.title}</h1><p className="form-error" role="alert">Your layers could not be loaded right now. {r.message}</p></>;
   const { months, month: cur, layers, locked } = r.data;
   const shown = layers.filter((l) => l.applicable);
   const hidden = layers.length - shown.length;
   return (
     <>
       <div className="phead">
-        <h1 className="ptitle">Layers 1&ndash;59</h1>
+        <h1 className="ptitle">{scope.title}</h1>
         {months.length > 1 && (
           <nav className="months" aria-label="Month">
             {months.map((m) => <Link key={m.code} href={`/panel/layers?month=${m.code}`} className={m.code === cur ? 'on' : ''} aria-current={m.code === cur ? 'page' : undefined}>{m.code}</Link>)}
