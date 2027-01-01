@@ -10,7 +10,7 @@ export const SESSION_MAX_AGE = 12 * 60 * 60; // matches the Engine token (12 h)
 export type Me = {
   id: string; wpUserId: string | null; companyName: string; website: string | null; industry: string | null; description: string | null;
   contactName: string | null; contactEmail: string | null; contactPhone: string | null; address: string | null;
-  loginEmail: string | null; login: string | null; status: string; actDate: string | null;
+  loginEmail: string | null; login: string | null; status: string; onHold?: boolean; holdNote?: string | null; actDate: string | null;
   backlinkPlan: string | null; guestPostLayer: number | null; onboardingCompleted: boolean;
   shortForm: { slots: number; details: { label: string; value: string }[]; pages: string[]; keywords: string[] } | null;
   servicePlan: string | null; services: string[]; hiddenLayers: number[]; servicePlanLabel: string | null; servicePrice: number | null; needsPlan: boolean; onboardingPending: boolean; onboardingUrl: string | null;

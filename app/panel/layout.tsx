@@ -18,7 +18,14 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const { me, token } = await requireCustomer();
   // First-login gates: choose a service, then (Business Profile and SEO plans only) finish onboarding. Until then nothing else is shown.
   let gate: React.ReactNode = null;
-  if (me.needsPlan) {
+  if (me.status === 'paused' || me.onHold) {
+    gate = (
+      <div className="notice" role="status">
+        <p><strong>Your account is on hold.</strong> Your Layers and bills appear here again as soon as it is resumed.{me.holdNote ? ' ' + me.holdNote : ''}</p>
+        <p>For help write to info@openinkhub.io.</p>
+      </div>
+    );
+  } else if (me.needsPlan) {
     const r = await engine<PlanItem[]>('/api/v1/portal/plans', { token });
     gate = r.ok ? <PlanChooser plans={r.data} /> : <p className="form-error" role="alert">The services could not be loaded right now. {r.message}</p>;
   } else if (me.onboardingPending) {
