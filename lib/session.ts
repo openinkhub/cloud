@@ -13,7 +13,7 @@ export type Me = {
   loginEmail: string | null; login: string | null; status: string; actDate: string | null;
   backlinkPlan: string | null; guestPostLayer: number | null; onboardingCompleted: boolean;
   shortForm: { slots: number; details: { label: string; value: string }[]; pages: string[]; keywords: string[] } | null;
-  servicePlan: string | null; servicePlanLabel: string | null; servicePrice: number | null; needsPlan: boolean; onboardingPending: boolean; onboardingUrl: string | null;
+  servicePlan: string | null; services: string[]; hiddenLayers: number[]; servicePlanLabel: string | null; servicePrice: number | null; needsPlan: boolean; onboardingPending: boolean; onboardingUrl: string | null;
 };
 
 export async function sessionToken(): Promise<string | null> {

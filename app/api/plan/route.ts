@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
   if (!token) return NextResponse.json({ ok: false, message: 'Please log in again.' }, { status: 401 });
   let b: any = null;
   try { b = await req.json(); } catch { return NextResponse.json({ ok: false, message: 'Invalid request.' }, { status: 400 }); }
-  const r = await engine<any>('/api/v1/portal/plan', { token, method: 'POST', body: { plan: String(b?.plan ?? '').slice(0, 40) } });
+  const r = await engine<any>('/api/v1/portal/plan', { token, method: 'POST', body: { plan: String(b?.plan ?? '').slice(0, 40), plans: Array.isArray(b?.plans) ? b.plans.slice(0, 12).map((x: unknown) => String(x).slice(0, 40)) : undefined } });
   if (r.ok) return NextResponse.json({ ok: true, ...r.data });
   if (r.status === 409) return NextResponse.json({ ok: false, message: r.message }, { status: 409 });
   console.error('plan choice failed', r.status, r.message);

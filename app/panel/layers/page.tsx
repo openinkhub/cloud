@@ -43,7 +43,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
         </section>
       )}
       {GROUPS.map((g0) => {
-        const g = g0.id === 'offpage' ? offPageGroup(g0, me.backlinkPlan, me.guestPostLayer) : g0;
+        const g = g0.id === 'offpage' ? offPageGroup(g0, me) : g0;
         const rows = shown.filter((l) => l.layer >= g.from && l.layer <= g.to);
         if (!rows.length) return null;
         const done = rows.filter((l) => l.status === 'done').length;
