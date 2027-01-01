@@ -31,7 +31,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'Which backlink options are available?',
-    a: 'There are three options and one is chosen per customer. Business Profile Backlink publishes your business profile across a network of 150 sites. Guest Post publishes articles on a fixed set of 5, 10, 20, 30 or 50 blog sites. The 1000 Backlinks plan runs a larger month-by-month backlink schedule.',
+    a: 'There are three options and a customer can choose more than one service. Business Profile Backlink publishes your business profile across a network of 185 sites. Guest Post publishes articles on a fixed set of 5, 10, 20, 30 or 50 blog sites. The Backlinks plans (250, 500, 750 or 1000) run a month-by-month backlink schedule.',
   },
   {
     q: 'How long does SEO take to show results?',
