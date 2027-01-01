@@ -1,4 +1,4 @@
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://openinkhub.cloud').replace(/\/+$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://portal.openinkhub.cloud').replace(/\/+$/, '');
 export const BRAND = 'Openink Hub';
 export const EMAIL = 'info@openinkhub.io';
 export const PHONE_DISPLAY = '+91 7004411727';

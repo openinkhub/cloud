@@ -1,6 +1,6 @@
 # Openink Hub: customer site and panel (Next.js)
 
-Public home page and, next, the customer panel for https://openinkhub.cloud. Data comes from the AI-SEO Engine (`ENGINE_URL`), server-side only.
+Public home page and, next, the customer panel for https://portal.openinkhub.cloud. Data comes from the AI-SEO Engine (`ENGINE_URL`), server-side only.
 
 ## Run
 ```

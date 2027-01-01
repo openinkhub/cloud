@@ -2,7 +2,7 @@ import 'server-only';
 
 // Server-side calls to the Openink Engine. Nothing here ever reaches the browser: the customer token lives in an httpOnly cookie
 // and the shared Engine key (ENGINE_API_KEY) exists only in the server environment.
-const BASE = (process.env.ENGINE_URL || 'https://app.openinkhub.cloud').replace(/\/+$/, '');
+const BASE = (process.env.ENGINE_URL || 'https://engine.openinkhub.cloud').replace(/\/+$/, '');
 
 export type EngineResult<T> = { ok: true; status: number; data: T } | { ok: false; status: number; message: string };
 

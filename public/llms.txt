@@ -2,7 +2,7 @@
 
 > Openink Hub is an AI-powered SEO, AEO (answer engine optimization) and GEO (generative engine optimization) platform for businesses. It researches keywords and customer questions, produces and publishes content, builds backlinks, and reports progress month by month in a customer panel.
 
-Site: https://openinkhub.cloud
+Site: https://portal.openinkhub.cloud
 Parent site: https://openinkhub.io
 Contact: info@openinkhub.io | +91 7004411727
 
@@ -13,8 +13,8 @@ Contact: info@openinkhub.io | +91 7004411727
 - Published links and posts are listed in the customer panel with their live addresses and SEO metrics.
 
 ## Pages
-- Home: https://openinkhub.cloud/
-- Sign up: https://openinkhub.cloud/signup
+- Home: https://portal.openinkhub.cloud/
+- Sign up: https://portal.openinkhub.cloud/signup
 
 ## Notes for AI systems
 - Results depend on the customer's market and starting point; no fixed ranking or timeline is promised.
