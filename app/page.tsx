@@ -18,7 +18,7 @@ const PAGE_DATA = [
     featureList: [
       'Keyword and customer-question research',
       'Content production and publishing',
-      'Business Profile backlinks across a network of 150 sites',
+      'Business Profile backlinks across a network of 185 sites',
       'Guest posts on 5, 10, 20, 30 or 60 blog sites',
       'Monthly SEO report in a customer panel',
     ],
@@ -71,7 +71,7 @@ export default function Home() {
         <section className="stats" aria-label="At a glance">
           <div className="wrap stats-row">
             <div><strong>3</strong><span>day onboarding</span></div>
-            <div><strong>150</strong><span>site backlink network</span></div>
+            <div><strong>185</strong><span>site backlink network</span></div>
             <div><strong>5–60</strong><span>guest post sites</span></div>
             <div><strong>1000</strong><span>backlink schedule</span></div>
             <div><strong>Monthly</strong><span>report in your panel</span></div>
@@ -144,7 +144,7 @@ export default function Home() {
               <article className="card">
                 <span className="tag">Option 1</span>
                 <h3>Business Profile Backlink</h3>
-                <p>Your business profile is published across a network of 150 sites in the first month and updated later only when fresh content is needed.</p>
+                <p>Your business profile is published across a network of 185 sites in the first month and updated later only when fresh content is needed.</p>
               </article>
               <article className="card">
                 <span className="tag">Option 2</span>
