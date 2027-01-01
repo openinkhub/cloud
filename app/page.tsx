@@ -19,7 +19,7 @@ const PAGE_DATA = [
       'Keyword and customer-question research',
       'Content production and publishing',
       'Business Profile backlinks across a network of 185 sites',
-      'Guest posts on 5, 10, 20, 30 or 60 blog sites',
+      'Guest posts on 5, 10, 20, 30 or 50 blog sites',
       'Monthly SEO report in a customer panel',
     ],
   },
@@ -149,7 +149,7 @@ export default function Home() {
               <article className="card">
                 <span className="tag">Option 2</span>
                 <h3>Guest Post</h3>
-                <p>One article for each site on a fixed set of 5, 10, 20, 30 or 60 blog sites, scored for on-page SEO before it is published.</p>
+                <p>One article for each site on a fixed set of 5, 10, 20, 30 or 50 blog sites, scored for on-page SEO before it is published.</p>
               </article>
               <article className="card">
                 <span className="tag">Option 3</span>
